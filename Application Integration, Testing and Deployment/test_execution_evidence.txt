@@ -12,7 +12,7 @@ Application Integration, Testing and Deployment/tests/test_e2e_integration.py::t
 __________________ test_e2e_carbon_and_gamification_pipeline __________________
 
     def test_e2e_carbon_and_gamification_pipeline():
->       car_co2 = calculate_co2('transport', 'petrol_car', 10, occupants=1)
+>       car_co2 = calculate_co2('transport', 'petrol car', 10, occupants=1)
                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Application Integration, Testing and Deployment\tests\test_e2e_integration.py:13: 
@@ -21,7 +21,7 @@ Backend Services and AI Integration\backend\carbon_engine.py:113: in calculate_c
     get_activity_unit(category, activity_type)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
-category = 'transport', activity_type = 'petrol_car'
+category = 'transport', activity_type = 'petrol car'
 
     def get_activity_unit(category, activity_type):
         """Return the expected input unit for an activity."""
@@ -40,9 +40,9 @@ category = 'transport', activity_type = 'petrol_car'
     
         if activity_type not in EMISSION_FACTORS[category]:
 >           raise ValueError(f"Unsupported activity: {activity_type}")
-E           ValueError: Unsupported activity: petrol_car
+E           ValueError: Unsupported activity: petrol car
 
 Backend Services and AI Integration\backend\carbon_engine.py:72: ValueError
 =========================== short test summary info ===========================
 FAILED Application Integration, Testing and Deployment/tests/test_e2e_integration.py::test_e2e_carbon_and_gamification_pipeline
-========================= 1 failed, 1 passed in 2.46s =========================
+========================= 1 failed, 1 passed in 2.26s =========================

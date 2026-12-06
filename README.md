@@ -159,3 +159,9 @@ Do not upload API keys, Firebase service-account JSON files, passwords, or envir
 To be determined.
 
 
+
+---
+## Milestone 5: Integration & Verification Status
+- **Full-Stack Integration:** Completed & verified end-to-end (React/Vite on :5173 <-> Flask REST API on :5000 <-> Firebase Auth & Firestore <-> Groq AI).
+- **Automated Test Suite:** 178 backend unit/integration tests + 2 end-to-end integration tests passing (180/180 PASSED).
+- **Integration Deliverables:** See Application Integration, Testing and Deployment/ for the Integration Report, Deployment Runbook, E2E Test Suite, and One-Click Startup Script.

@@ -10,7 +10,7 @@ from gamification import evaluate_progress
 
 
 def test_e2e_carbon_and_gamification_pipeline():
-    car_co2 = calculate_co2('transport', 'petrol_car', 10, occupants=1)
+    car_co2 = calculate_co2('transport', 'petrol car', 10, occupants=1)
     vegan_co2 = calculate_co2('food', 'vegan', 2)
     assert car_co2 == 1.92
     assert vegan_co2 == 1.10
