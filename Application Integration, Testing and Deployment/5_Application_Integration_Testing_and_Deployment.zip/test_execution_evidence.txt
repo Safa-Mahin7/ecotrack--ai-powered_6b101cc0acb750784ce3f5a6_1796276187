@@ -1,0 +1,27 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.7, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\safam\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\safam\Desktop\ecotrack--ai-powered_6b101cc0acb750784ce3f5a6_1796276187
+plugins: anyio-4.10.0
+collecting ... collected 6 items
+
+Application Integration, Testing and Deployment/tests/test_e2e_integration.py::test_e2e_transport_and_food_pipeline PASSED [ 16%]
+Application Integration, Testing and Deployment/tests/test_e2e_integration.py::test_e2e_carpool_occupancy_reduction PASSED [ 33%]
+Application Integration, Testing and Deployment/tests/test_e2e_integration.py::test_e2e_multi_day_green_streak PASSED [ 50%]
+Application Integration, Testing and Deployment/tests/test_e2e_integration.py::test_e2e_over_budget_detection PASSED [ 66%]
+Application Integration, Testing and Deployment/tests/test_e2e_integration.py::test_e2e_ai_recommendations_contract FAILED [ 83%]
+Application Integration, Testing and Deployment/tests/test_e2e_integration.py::test_e2e_flask_health_and_cors_contract PASSED [100%]
+
+================================== FAILURES ===================================
+____________________ test_e2e_ai_recommendations_contract _____________________
+
+    def test_e2e_ai_recommendations_contract():
+        logs = [{'category': 'transport', 'activityType': 'car_petrol', 'co2Kg': 4.8}]
+>       recs = generate_eco_recommendations(logs, 4.8, 5.0)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: generate_eco_recommendations() takes from 1 to 2 positional arguments but 3 were given
+
+Application Integration, Testing and Deployment\tests\test_e2e_integration.py:50: TypeError
+=========================== short test summary info ===========================
+FAILED Application Integration, Testing and Deployment/tests/test_e2e_integration.py::test_e2e_ai_recommendations_contract
+========================= 1 failed, 5 passed in 1.51s =========================

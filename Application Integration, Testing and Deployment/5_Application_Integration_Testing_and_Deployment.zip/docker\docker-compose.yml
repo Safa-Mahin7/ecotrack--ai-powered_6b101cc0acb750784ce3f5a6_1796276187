@@ -1,0 +1,24 @@
+version: '3.9'
+services:
+  ecotrack-backend:
+    build:
+      context: ../..
+      dockerfile: Application Integration, Testing and Deployment/docker/Dockerfile.backend
+    ports:
+      - "5000:5000"
+    env_file:
+      - ../../Backend Services and AI Integration/backend/.env
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:5000/api/health')"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  ecotrack-frontend:
+    build:
+      context: ../..
+      dockerfile: Application Integration, Testing and Deployment/docker/Dockerfile.frontend
+    ports:
+      - "5173:80"
+    depends_on:
+      - ecotrack-backend
