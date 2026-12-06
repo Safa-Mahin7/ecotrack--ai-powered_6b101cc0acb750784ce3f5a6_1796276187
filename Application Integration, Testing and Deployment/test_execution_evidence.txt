@@ -5,44 +5,7 @@ rootdir: C:\Users\safam\Desktop\ecotrack--ai-powered_6b101cc0acb750784ce3f5a6_17
 plugins: anyio-4.10.0
 collecting ... collected 2 items
 
-Application Integration, Testing and Deployment/tests/test_e2e_integration.py::test_e2e_carbon_and_gamification_pipeline FAILED [ 50%]
+Application Integration, Testing and Deployment/tests/test_e2e_integration.py::test_e2e_carbon_and_gamification_pipeline PASSED [ 50%]
 Application Integration, Testing and Deployment/tests/test_e2e_integration.py::test_e2e_flask_health_and_cors_contract PASSED [100%]
 
-================================== FAILURES ===================================
-__________________ test_e2e_carbon_and_gamification_pipeline __________________
-
-    def test_e2e_carbon_and_gamification_pipeline():
->       car_co2 = calculate_co2('transport', 'petrol car', 10, occupants=1)
-                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-Application Integration, Testing and Deployment\tests\test_e2e_integration.py:13: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
-Backend Services and AI Integration\backend\carbon_engine.py:113: in calculate_co2
-    get_activity_unit(category, activity_type)
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
-
-category = 'transport', activity_type = 'petrol car'
-
-    def get_activity_unit(category, activity_type):
-        """Return the expected input unit for an activity."""
-    
-        if not isinstance(category, str):
-            raise ValueError("Category must be a string")
-    
-        if not isinstance(activity_type, str):
-            raise ValueError("Activity type must be a string")
-    
-        category = category.strip().lower()
-        activity_type = activity_type.strip().lower()
-    
-        if category not in EMISSION_FACTORS:
-            raise ValueError(f"Invalid category: {category}")
-    
-        if activity_type not in EMISSION_FACTORS[category]:
->           raise ValueError(f"Unsupported activity: {activity_type}")
-E           ValueError: Unsupported activity: petrol car
-
-Backend Services and AI Integration\backend\carbon_engine.py:72: ValueError
-=========================== short test summary info ===========================
-FAILED Application Integration, Testing and Deployment/tests/test_e2e_integration.py::test_e2e_carbon_and_gamification_pipeline
-========================= 1 failed, 1 passed in 2.26s =========================
+============================== 2 passed in 1.45s ==============================
