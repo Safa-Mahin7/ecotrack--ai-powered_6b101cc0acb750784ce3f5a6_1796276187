@@ -61,15 +61,7 @@ const activityOptions = {
   lpg_gas: { label: "LPG Gas", category: "energy", unit: "kg" },
 };
 
-const weeklyData = [
-  { day: "Mon", emissions: 3.2 },
-  { day: "Tue", emissions: 4.1 },
-  { day: "Wed", emissions: 3.5 },
-  { day: "Thu", emissions: 2.9 },
-  { day: "Fri", emissions: 4.3 },
-  { day: "Sat", emissions: 3.1 },
-  { day: "Sun", emissions: 3.4 },
-];
+
 
 const achievements = [
   { title: "First Log", icon: "🌱" },
@@ -670,6 +662,23 @@ function EcoTrackDashboard({ user, onLogout }) {
     ...item,
     emissions: Number(item.emissions.toFixed(2)),
   }));
+    const DAY_NAMES = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+  const dailyTotalsByDate = actualDailySummary.reduce((map, item) => {
+    map[item.date] = item.emissions;
+    return map;
+  }, {});
+
+  const weeklyData = Array.from({ length: 7 }, (_, index) => {
+    const d = new Date();
+    d.setDate(d.getDate() - (6 - index));
+    const dateStr = getLocalDateString(d);
+    return {
+      day: DAY_NAMES[d.getDay()],
+      date: dateStr,
+      emissions: Number((dailyTotalsByDate[dateStr] ?? 0).toFixed(2)),
+    };
+  });
+
 
   const downloadReport = () => {
     const rows = [
