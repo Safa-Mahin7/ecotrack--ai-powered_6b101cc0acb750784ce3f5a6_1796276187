@@ -384,23 +384,15 @@ def create_app(services: Optional[Dict[str, Any]] = None) -> Flask:
     """Create and configure the Flask application with optional injected services."""
     app = Flask(__name__)
 
-    raw_origins = os.getenv(
-        "CORS_ORIGINS", "http://localhost:5173,http://localhost:3000"
-    )
-    allowed_origins = [
-        origin.strip() for origin in raw_origins.split(",") if origin.strip()
-    ]
+   CORS(app, resources={r"/*": {"origins": "*"}})
 
-    CORS(
-        app,
-        resources={
-            r"/api/*": {
-                "origins": allowed_origins,
-                "methods": ["GET", "POST", "OPTIONS"],
-                "allow_headers": ["Content-Type", "Authorization", "Idempotency-Key"],
-            }
-        },
-    )
+@app.after_request
+def add_cors_headers(response):
+    response.headers["Access-Control-Allow-Origin"] = "*"
+    response.headers["Access-Control-Allow-Headers"] = "Content-Type, Authorization, Idempotency-Key"
+    response.headers["Access-Control-Allow-Methods"] = "GET, POST, PUT, DELETE, OPTIONS"
+    return response
+
 
     deps = services or {}
     verify_token: Callable[[str], Dict[str, Any]] = deps.get(
